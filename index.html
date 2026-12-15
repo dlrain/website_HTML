@@ -2,21 +2,70 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!--meta name="viewport" content="width=device-width, initial-scale=1.0"-->
     <title>李沛霏</title>
 </head>
 <body>
     <!-- 頁頭區 -->
     <header>
-        <h1>李沛霏的個人部落格</h1>
+        <h1 style="color:rgb(39, 39, 97); text-align: center;">李沛霏的個人部落格</h1>
+        <style>
+        nav {
+            background-color: rgb(164, 172, 206)
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            display: inline-block;
+            padding: 10px 15px;
+        }
+
+        nav a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #f56f36;
+            text-decoration: underline;
+        }
+
+        nav a:active {
+            color: #f56f36;
+        }
+
+        .border-circle {
+            border-radius: 50%;
+        }
+
+        .styled-table {
+            border-spacing: 15px;
+            border-collapse: separate;
+        }
+
+        .styled-table th, .styled-table td {
+            text-align: left;
+        }
+
+        .footer {
+            display: block;
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        </style>
         <nav>
-            <a href="#section1">關於我</a>
-            <a href="#section2">工作經歷</a>
-            <a href="#section3">工作技能</a>
-            <a href="#section4">音樂作品</a>
-            <a href="#section5">視訊作品</a>
-            <a href="#section6">圖片作品</a>
-            <a href="#section7">更多資訊</a>
+            <ul>
+                <li><a href="#section1">關於我</a></li>
+                <li><a href="#section2">學習與工作經歷</a></li>
+                <li><a href="#section3">學習技能</a></li>
+                <li><a href="#section4">影音作品</a></li>
+                <li><a href="#section5">更多資訊</a></li>
+            </ul>
         </nav>
     </header>
 
@@ -31,16 +80,17 @@
             <section>
                 <table cellspacing="20">
                     <tr>
-                        <td><img src="assets/images/profile pic.jpg" alt="Faye picture" width=80%></td>
-                        <td><h1>李沛霏</h1></td>
+                        <td><img src="assets/images/profile pic.jpg" alt="Faye picture" class="border-circle" height="200"></td>
+                        <td>
+                            <h3>李沛霏</h3>
+                            <p>NTUE CS 二年級</p>
+                            <p>喜歡閱讀、攝影及聽音樂。</p>
+                        </td>
                         <em><strong><a href="https://www.ntue.edu.tw/">NTUE</a></strong></em>
                     </tr>
                 </table>
             </section>
-            <section>
-                <p>NTUE CS sophomore</p>
-                <p>喜歡閱讀、攝影及聽音樂。</p>
-            </section>
+            
         </article>
 
         <!-- 學習與工作經歷介紹 -->
@@ -49,7 +99,7 @@
                 <h2>學習與工作經歷</h2>
             </header>
             <section>
-                <table>
+                <table class="styled-table">
                     <thead>
                         <tr>
                             <th>Dates</th>
@@ -58,7 +108,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>2025-2026</td>
+                            <td>2025</td>
                             <td>NTUE</td>
                         </tr>
                         <tr>
@@ -76,7 +126,7 @@
                 <h2>學習技能</h2>
             </header>
             <section>
-                <table>
+                <table class="styled-table">
                     <tr>
                         <td>C++</td>
                         <td>⭐⭐</td>
@@ -93,30 +143,21 @@
             </section>
         </article>
 
-        <!-- 音樂作品介紹 -->
-        <article id="section4">
-            <h2>音訊介紹</h2>
-            <audio controls>
-                <source src="assets/audio/YSTKY.mp3" type="audio/mpeg">
-            </audio>
-        </article>
-
         <!-- 視訊作品介紹 -->
-        <article id="section5">
-            <h2>視訊介紹</h2>
-            <video controls width="300">
-                <source src="assets/video/welcome home.mp4" type="video/mpeg">
-            </video>
+        <article id="section4">
+            <h2>影音作品</h2>
+                <iframe width="300" src="https://www.youtube.com/embed/CPHVr_qnfF0?si=mqAVjjWRbdNUe0Mp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </article>
 
-        <!-- 加入地圖 -->
+        <!-- 加入地圖 
         <iframe src="https://maps.app.goo.gl/iAzGFo1pAKu6ZLGp8" width="600" height="450" style="border:0;" allowfullscreen="" loading=""lazy></iframe>
+        -->
     </main>
 
     <!-- 頁尾區 -->
-    <footer>
+    <footer class="footer" id="section5">
         <p>聯絡我：s111416035@stu.ntue.edu.tw</p>
-        <time datetime="2026-11-17">最後更新日期：2026年11月17日</time>
+        <p><time datetime="2026-12-15">最後更新日期：2026年12月15日</time></p>
     </footer>
 </body>
 </html>
