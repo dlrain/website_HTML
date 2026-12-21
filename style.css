@@ -1,0 +1,344 @@
+:root {
+  --bg-main: #f4f7fa;
+  --bg-blue: #dce8f2;
+  --bg-card: #ffffff;
+  --text-main: #4a3a2c;
+  --text-heading: #5a4636;
+  --text-muted: #6f7a85;
+  --border-color: #d0dce5;
+  --accent-blue: #8cb3d9;
+  --heading-font: "Cormorant Garamond", "Noto Serif TC", serif;
+  --body-font: "Inter", "Noto Sans TC", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--body-font);
+  font-size: 15px;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  line-height: 1.75;
+}
+
+.heading-font {
+  font-family: var(--heading-font);
+  color: var(--text-heading);
+}
+
+.section-padding {
+  padding: 3.5rem 0;
+}
+
+/* ---------- 導覽列 ---------- */
+.site-nav {
+  background-color: rgba(220, 232, 242, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 0;
+}
+
+.site-nav .navbar-brand {
+  color: var(--text-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.site-nav .nav-link {
+  color: var(--text-main);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.site-nav .nav-link:hover {
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.navbar-toggler {
+  border-color: rgba(90, 70, 54, 0.25);
+}
+
+.navbar-toggler-icon {
+  filter: none;
+}
+
+/* ---------- 名片 Banner ---------- */
+.hero-section {
+  padding: 3.5rem 0 2rem;
+}
+
+.namecard-banner {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  max-width: 920px;
+  margin: 0 auto;
+  box-shadow: 0 10px 26px rgba(90, 70, 54, 0.04);
+}
+
+.profile-carousel .carousel-inner {
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+}
+
+.profile-carousel-img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-text {
+  max-width: 440px;
+}
+
+.hero-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.hero-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.hero-sub {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.hero-bio {
+  font-size: 0.92rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.9rem;
+  color: #796658;
+  margin-bottom: 0;
+}
+
+/* ---------- 置中細線分隔標題 ---------- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-divider h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--text-heading);
+}
+
+/* ---------- 作品集 ---------- */
+/* 課程雙欄小標：咖啡棕底 + 寶寶藍字 */
+.course-subtitle-badge {
+  display: inline-block;
+  background-color: var(--text-heading); /* 咖啡棕底色 */
+  color: var(--bg-blue);                 /* 淺藍（寶寶藍）文字 */
+  padding: 0.35rem 0.9rem;
+  border-radius: 6px;                    /* 想做成膠囊圓角可改成 999px */
+  letter-spacing: 0.03em;
+}
+
+.site-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.site-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-blue);
+}
+
+.site-card .card-img-top {
+  height: 185px;
+  object-fit: cover;
+}
+
+.site-card .life-img {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+}
+
+.site-card .card-title {
+  color: var(--text-heading);
+  font-size: 1.1rem;
+}
+
+.site-card .card-text {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* HTML + CSS 作品預覽截圖 */
+.course-work-img {
+  width: 100%;          /* 強制限制寬度，不超出右欄 */
+  height: auto;         /* 等比例縮放，不變形也不裁切到表單文字 */
+  max-height: 220px;    /* 如果覺得還是太高，可以把 220px 改小 */
+  object-fit: cover;    /* 搭配 max-height 避免圖片被壓扁 */
+  object-position: top; /* 從圖片最上方（標題處）開始顯示 */
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  display: block;
+  transition: opacity 0.2s ease;
+}
+
+.course-work-img:hover {
+  opacity: 0.9;
+}
+
+/* ---------- 三項經歷清單 ---------- */
+.portfolio-list {
+  max-width: 760px;
+  border-top: 1px solid var(--border-color);
+}
+
+.portfolio-item {
+  padding: 2rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+
+.portfolio-item h3 {
+  font-size: 1.2rem;
+}
+
+.detail-text {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  margin-bottom: 0.8rem;
+}
+
+.card-link {
+  color: var(--text-heading);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 經歷與技能表格 ---------- */
+.site-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text-main);
+  --bs-table-border-color: var(--border-color);
+  font-size: 0.92rem;
+}
+
+.site-table td {
+  padding: 0.75rem 0.5rem;
+}
+
+.year-col {
+  color: var(--text-muted);
+  width: 80px;
+}
+
+/* 限制生活九宮格的整體寬度並置中 */
+.life-grid {
+  max-width: 780px; 
+}
+
+.life-grid .card-body {
+  padding: 0.7rem 0.5rem;
+}
+
+ /* ---------- Footer ---------- */
+.site-footer {
+  background-color: var(--bg-blue);
+  border-top: 1px solid var(--border-color);
+  padding: 3.5rem 0; 
+
+  /* 右下角兔子浮水印 */
+  background-image: url("assets/images/兔子.png");
+  background-repeat: no-repeat;
+  background-position: right 28px bottom 12px;
+  background-size: 95px auto; 
+}
+
+.social-links a {
+  color: var(--text-heading);
+  font-size: 1.2rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+  opacity: 0.7;
+  transform: translateY(-2px);
+}
+
+.footer-meta {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  
+
+  /* 右下角手繪背景圖 */
+  background-image: url("assets/images/兔子.jpg");
+  background-repeat: no-repeat;
+  background-position: right 24px bottom 12px;
+  background-size: 135px auto;
+}
+
+/* ---------- 手機版微調 ---------- */
+@media (max-width: 767px) {
+  .namecard-banner {
+    padding: 1.8rem 1.5rem 5.5rem;
+  }
+
+  .hero-text {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .hero-tags {
+    justify-content: center;
+  }
+
+  .section-padding {
+    padding: 3rem 0;
+  }
+  
+  .site-footer {
+    background-size: 65px auto;
+    background-position: right 14px bottom 8px;
+  }
+}

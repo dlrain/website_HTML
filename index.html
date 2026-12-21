@@ -1,163 +1,391 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <title>李沛霏</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李沛霏 Faye Li</title>
+
+  <!-- Google Fonts：Cormorant Garamond 襯線標題 + Noto Serif TC + Inter / Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- 獨立樣式表 -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- 頁頭區 -->
-    <header>
-        <h1 style="color:rgb(39, 39, 97); text-align: center;">李沛霏的個人部落格</h1>
-        <style>
-        nav {
-            background-color: rgb(164, 172, 206)
-        }
-        nav ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-        }
 
-        nav li {
-            display: inline-block;
-            padding: 10px 15px;
-        }
+  <!-- 導覽列 -->
+  <nav class="navbar navbar-expand-lg sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand heading-font" href="#">Faye Li</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="#about">關於</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">作品集</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">經歷</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests">生活</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-        nav a {
-            color: #000000;
-            text-decoration: none;
-        }
+  <!-- 1. 名片 Banner -->
+  <header id="about" class="hero-section">
+    <div class="container">
+      <div class="namecard-banner">
+        <div class="row align-items-center g-4 g-lg-5">
+          <!-- 左側：文字介紹 -->
+          <div class="col-md-7 col-lg-8">
+            <div class="hero-profile-row d-flex flex-column flex-sm-row align-items-center gap-4">
+                <img src="assets/images/profile pic.jpg" alt="Faye picture" class="hero-avatar">
+            <div class="hero-text">
+                <h1 class="heading-font hero-title">李沛霏</h1>
+                <p class="hero-sub">NTUE CS 二年級</p>
+                <p class="hero-bio">ISFJ，在資科系努力和學科拚搏，但出於興趣輔系文創系，想學習更多管理和設計知識。</p>
+                <p class="hero-bio">喜歡閱讀、攝影、聽音樂、穿搭、旅行、跑咖、吃美食。</p>
+                <p class="hero-bio">是個文靜的人，但國中小都是體育班，練過競走、籃球、游泳，現在打系排。</p>
+                <p class="hero-tags">
+                <span>#喜歡藝術和文學的理工人</span><br>
+                <span>#熱愛用鏡頭與日記記錄生活</span><br>
+                <span>#朋友都說第一印象是柔和但自己不覺得</span>
+                </p>
+            </div>
+            </div>
+          </div>
+          <!-- 右側：照片輪播 -->
+          <div class="col-md-5 col-lg-4">
+            <div id="profileCarousel" class="carousel slide carousel-fade profile-carousel" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#profileCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#profileCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#profileCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+              </div>
+              <div class="carousel-inner overflow-hidden">
+                <div class="carousel-item active">
+                  <img src="assets/images/me1.jpg" class="d-block w-100 profile-carousel-img" alt="李沛霏個人照 1">
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/images/me2.jpg" class="d-block w-100 profile-carousel-img" alt="李沛霏個人照 2">
+                </div>
+                <div class="carousel-item">
+                  <img src="assets/images/me3.jpg" class="d-block w-100 profile-carousel-img" alt="李沛霏個人照 3">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#profileCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#profileCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-        nav a:hover {
-            color: #f56f36;
-            text-decoration: underline;
-        }
+  <!-- 2. 作品集 -->
+  <section id="portfolio" class="section-padding">
+    <div class="container">
+      <div class="section-divider mb-5">
+        <h2 class="heading-font">作品集</h2>
+      </div>
 
-        nav a:active {
-            color: #f56f36;
-        }
+      <!-- 作品集目錄卡片 -->
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <a href="#item-freshman" class="card h-100 site-card text-decoration-none">
+            <img src="assets/images/大一通識.png" class="card-img-top" alt="大一通識網站設計">
+            <div class="card-body text-center py-4">
+              <h3 class="card-title heading-font h4 mb-0">大一通識網站設計</h3>
+            </div>
+          </a>
+        </div>
 
-        .border-circle {
-            border-radius: 50%;
-        }
+        <div class="col-md-4">
+          <a href="#item-course" class="card h-100 site-card text-decoration-none">
+            <img src="assets/images/multimedia.png" class="card-img-top" alt="本學期網頁實作">
+            <div class="card-body text-center py-4">
+              <h3 class="card-title heading-font h4 mb-0">多媒體概論成果</h3>
+            </div>
+          </a>
+        </div>
 
-        .styled-table {
-            border-spacing: 15px;
-            border-collapse: separate;
-        }
+        <div class="col-md-4">
+          <a href="#item-aidi" class="card h-100 site-card text-decoration-none">
+            <img src="assets/images/AI Di+照片.png" class="card-img-top" alt="AIDi+ 數位學伴">
+            <div class="card-body text-center py-4">
+              <h3 class="card-title heading-font h4 mb-0">AIDi+ 數位學伴</h3>
+            </div>
+          </a>
+        </div>
+      </div>
 
-        .styled-table th, .styled-table td {
-            text-align: left;
-        }
+      <!-- 三項詳細內容-->
+      <div class="portfolio-list mx-auto">
+        <div id="item-freshman" class="portfolio-item">
+          <h3 class="heading-font h4 mb-3">大一通識網站設計</h3>
+          <p class="detail-text">
+            主要學習與AI協作做出網站。
+          </p>
+          <a href="https://dlrain.github.io/" target="_blank" class="card-link">前往外部網站查看 →</a>
+        </div>
 
-        .footer {
-            display: block;
-            background-color: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-        </style>
-        <nav>
-            <ul>
-                <li><a href="#section1">關於我</a></li>
-                <li><a href="#section2">學習與工作經歷</a></li>
-                <li><a href="#section3">學習技能</a></li>
-                <li><a href="#section4">影音作品</a></li>
-                <li><a href="#section5">更多資訊</a></li>
-            </ul>
-        </nav>
-    </header>
+        <div id="item-course" class="portfolio-item">
+            <h3 class="heading-font h4 mb-4">多媒體概論成果</h3>
+            <div class="row g-4 text-start course-split">
+                <!-- 左欄：Multimedia with AI -->
+                <div class="col-md-6">
+                    <h4 class="heading-font h6 mb-3 course-subtitle-badge">Multimedia with AI</h4>
+                    <p class="detail-text mb-2">
+                        從中我學到了更精準的下AI prompt以及多媒體素材生成與運用，經過期中專案的製作經驗，後來在課外我也更注意到AI生成多媒體影片的內容。
+                        像是我發現了一名創作者foyege24，他的影片超乎一般AI影片水準，仔細從他的教學影片中，我發現是因為他非常細緻的prompt，
+                        才會讓AI生成出創作者本人預想到的分鏡鏡頭而不是隨機生成，經典電影會有的精采運鏡和細膩近乎真人演員的動作表情就是他的AI生成影片品質高於其他人的關鍵。
+                    </p>
+                    <!-- 嵌入預覽 PDF -->
+                     <a href="assets/files/0922_Gemini Nano Banana打造創意圖像.pdf" target="_blank" class="card-link">0922 Gemini Nano Banana打造創意圖像 →</a>
+                    <div class="pdf-preview-box mb-3">
+                        <iframe src="assets/files/0922_Gemini Nano Banana打造創意圖像.pdf" width="100%" height="450px"
+                            style="border: 1px solid var(--border-color); border-radius: 6px;" title="PDF 作品預覽">
+                        </iframe>
+                    </div>
+                    
+                    <a href="assets/files/0929_從 AI 商品到廣告文案.pdf" target="_blank" class="card-link">0929 從AI商品到廣告文案 →</a>
+                    <div class="pdf-preview-box mb-3">
+                        <iframe src="assets/files/0929_從 AI 商品到廣告文案.pdf" width="100%" height="450px"
+                            style="border: 1px solid var(--border-color); border-radius: 6px;" title="PDF 作品預覽">
+                        </iframe>
+                    </div>
+                    
+                    <div class="work-item mt-4">
+                        <p class="card-link mb-2">1006 Google Lyria 3.5 生成式音樂</p>
+                        <audio id="myWorkAudio" src="assets/audio/1006_Google Lyria 3.5 生成式音樂.mp3" controls
+                            class="w-100 mb-2"></audio>
+                    </div>
+                    <div class="work-item mt-4 mb-4">
+                        <a href="https://suno.com/s/FesNi3fZgPIYMAkx" target="_blank" class="card-link">1003 Suno AI 音樂創作 →</a>
+                    </div>
+                    <div class="work-item mt-4 mb-4">
+                        <a href="https://youtu.be/CPHVr_qnfF0" target="_blank" class="card-link">期中專案 "Welcome Home" →</a>
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.youtube.com/embed/CPHVr_qnfF0?si=mqAVjjWRbdNUe0Mp"
+                                title="YouTube video player" style="border: 1px solid var(--border-color); border-radius: 6px;"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+                <!-- 右欄：HTML + CSS -->
+                <div class="col-md-6">
+                    <h4 class="heading-font h6 mb-3 course-subtitle-badge">HTML + CSS</h4>
+                    <p class="detail-text mb-2">
+                        從中我學到了大一通識課沒教的HTML和CSS語法，我也融入了在當時學過的Carousel進去期末網站製作。
+                        未來，我期許自己持續豐富自己的經歷，並將更多學習的經驗與反思更新在此網站當作自己的履歷及名片。
+                    </p>
+                    <!-- 1124 表單 -->
+                    <div class="work-item mb-4">
+                        <a href="html和css作業/1124_表單.html" target="_blank" class="card-link">1124 表單 →</a>
+                        <a href="html和css作業/1124_表單.html" target="_blank" class="d-block mb-2">
+                            <img src="assets/images/1124.png" alt="1124 表單預覽" class="course-work-img">
+                        </a>
+                    </div>
+                
+                    <!-- 1201 CSS Basics -->
+                    <div class="work-item mb-4">
+                        <a href="html和css作業/1201_CSS Basics - Styling Your Web Page.html" target="_blank" class="card-link">1201 CSS Basics →</a>
+                        <a href="html和css作業/1201_CSS Basics - Styling Your Web Page.html" target="_blank" class="d-block mb-2">
+                            <img src="assets/images/1201.png" alt="1201 CSS Basics 預覽" class="course-work-img">
+                        </a>
+                    </div>
+                
+                    <!-- 1208 社團招生頁 -->
+                    <div class="work-item mb-4">
+                        <a href="html和css作業/1208_CSS 實作練習：社團招生頁.html" target="_blank" class="card-link">1208 社團招生頁 →</a>
+                        <a href="html和css作業/1208_CSS 實作練習：社團招生頁.html" target="_blank" class="d-block mb-2">
+                            <img src="assets/images/1208.png" alt="1208 社團招生頁預覽" class="course-work-img">
+                        </a>
+                    </div>
+                
+                    <!-- 1215 光影實驗室 -->
+                    <div class="work-item mb-4">
+                        <a href="html和css作業/1215_光影實驗室｜HTML 與 CSS 網頁實作/index.html" target="_blank" class="card-link">1215 光影實驗室｜HTML與CSS網頁實作 →</a>
+                        <a href="html和css作業/1215_光影實驗室｜HTML 與 CSS 網頁實作/index.html" target="_blank" class="d-block mb-2">
+                            <img src="assets/images/1215.png" alt="1215 光影實驗室預覽" class="course-work-img">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="item-aidi" class="portfolio-item">
+          <h3 class="heading-font h4 mb-3">AIDi+ 數位學伴</h3>
+          <p class="detail-text mb-0">
+            參與學校的AIDi+計畫，擔任線上數位學伴進行一對多Scratch教學，在過程中參加教案撰寫等相關教學研習，參與計畫已滿一年，累積了一些教學經驗，也讓我更知道如何管理自己的時間。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- 主內容區域 -->
-    <main>
-        <!-- 個人介紹 -->
-        <article id="section1">
-            <header>
-                <h2>關於我</h2>
-                <p>在此部落格中，將分享我在學習及生活中的點滴</p>
-            </header>
-            <section>
-                <table cellspacing="20">
-                    <tr>
-                        <td><img src="assets/images/profile pic.jpg" alt="Faye picture" class="border-circle" height="200"></td>
-                        <td>
-                            <h3>李沛霏</h3>
-                            <p>NTUE CS 二年級</p>
-                            <p>喜歡閱讀、攝影及聽音樂。</p>
-                        </td>
-                        <em><strong><a href="https://www.ntue.edu.tw/">NTUE</a></strong></em>
-                    </tr>
-                </table>
-            </section>
-            
-        </article>
+  <!-- 3. 經歷與技能 -->
+  <section id="skills" class="section-padding">
+    <div class="container">
+      <div class="section-divider mb-5">
+        <h2 class="heading-font">經歷與技能</h2>
+      </div>
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <table class="table site-table">
+            <tbody>
+              <tr>
+                <td class="year-col">2026</td>
+                <td>參與AIDi+數位學伴＆相關教學研習</td>
+              </tr>
+              <tr>
+                <td class="year-col">2025</td>
+                <td>就讀國立臺北教育大學資訊科學系</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <!-- 學習與工作經歷介紹 -->
-        <article id="section2">
-            <header>
-                <h2>學習與工作經歷</h2>
-            </header>
-            <section>
-                <table class="styled-table">
-                    <thead>
-                        <tr>
-                            <th>Dates</th>
-                            <th>Works/School</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>2025</td>
-                            <td>NTUE</td>
-                        </tr>
-                        <tr>
-                            <td>2026</td>
-                            <td>AIDi+數位學伴</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-        </article>
+        <div class="col-lg-6">
+          <table class="table site-table">
+            <tbody>
+              <tr>
+                <td>C++</td>
+                <td class="text-end">★★☆☆☆</td>
+              </tr>
+              <tr>
+                <td>Python</td>
+                <td class="text-end">★★☆☆☆</td>
+              </tr>
+              <tr>
+                <td>HTML / CSS / Bootstrap 5</td>
+                <td class="text-end">★★★☆☆</td>
+              </tr>
+              <tr>
+                <td>Java</td>
+                <td class="text-end">★☆☆☆☆</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- 技能介紹 -->
-        <article id="section3">
-            <header>
-                <h2>學習技能</h2>
-            </header>
-            <section>
-                <table class="styled-table">
-                    <tr>
-                        <td>C++</td>
-                        <td>⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>Python</td>
-                        <td>⭐⭐</td>
-                    </tr>
-                    <tr>
-                        <td>Java</td>
-                        <td>⭐</td>
-                    </tr>
-                </table>
-            </section>
-        </article>
+  <!-- 4. 生活 -->
+  <section id="interests" class="section-padding">
+    <div class="container">
+      <div class="section-divider mb-5">
+        <h2 class="heading-font">生活</h2>
+      </div>
 
-        <!-- 視訊作品介紹 -->
-        <article id="section4">
-            <h2>影音作品</h2>
-                <iframe width="300" src="https://www.youtube.com/embed/CPHVr_qnfF0?si=mqAVjjWRbdNUe0Mp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </article>
+      <div class="row g-4 life-grid mx-auto">
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/museum.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(museum)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/styling.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(styling)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/sea.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(photography)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/travel.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(travel)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/music.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(music)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/food.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(food)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/volley.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(volleyball)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/read.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(reading)</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 site-card">
+            <img src="assets/images/cafehopping.jpg" class="card-img-top life-img">
+            <div class="card-body py-3">
+              <p class="card-text heading-font text-center mb-0">(cafe hopping)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <!-- 加入地圖 
-        <iframe src="https://maps.app.goo.gl/iAzGFo1pAKu6ZLGp8" width="600" height="450" style="border:0;" allowfullscreen="" loading=""lazy></iframe>
-        -->
-    </main>
+  <!-- 頁尾 -->
+  <footer class="site-footer py-5">
+    <div class="container text-center">
+      <div class="social-links d-flex justify-content-center gap-4 mb-3">
+        <a href="https://instagram.com/dl.rain" target="_blank" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://vsco.co/liphl1c" target="_blank" aria-label="VSCO" title="VSCO"><i class="bi bi-camera"></i></a>
+        <a href="https://github.com/dlrain" target="_blank" aria-label="GitHub" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="mailto:s111416035@stu.ntue.edu.tw" aria-label="Email" title="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+      <p class="small footer-meta mb-0"><time datetime="2026-12-22">2026/12/22  李沛霏 Faye Li</time></p>
+    </div>
+  </footer>
 
-    <!-- 頁尾區 -->
-    <footer class="footer" id="section5">
-        <p>聯絡我：s111416035@stu.ntue.edu.tw</p>
-        <p><time datetime="2026-12-15">最後更新日期：2026年12月15日</time></p>
-    </footer>
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>
