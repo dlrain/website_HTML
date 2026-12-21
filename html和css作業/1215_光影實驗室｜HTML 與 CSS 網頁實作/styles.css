@@ -1,0 +1,114 @@
+* { box-sizing: border-box; }
+html { color: #142f29; background: #f7f6ee; }
+body { margin: 0; font: 16px/1.65 system-ui, "Noto Sans CJK TC", sans-serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: inherit; }
+.container { width: calc(100% - 40px); max-width: 1040px; margin: 0 auto; }
+.site-header { background: #13352b; color: #fff; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 16px 0; }
+.wordmark { text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.masthead nav a { font-size: 14px; text-underline-offset: 4px; }
+.hero { padding: 44px 0 54px; background: #dbedb8; }
+.candidate { color: #37552c; font-size: 14px; margin-bottom: 6px; }
+.hero h1 { font-size: 32px; line-height: 1.2; }
+.hero .lead { margin-top: 12px; }
+.cta { display: inline-block; margin-top: 20px; padding: 9px 18px; background: #fff; color: #163a2e; border: 1px solid #163a2e; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.cta:focus-visible { outline: 3px solid #6a4227; outline-offset: 4px; }
+.program { padding: 36px 0 44px; }
+.program h2 { margin-bottom: 16px; }
+.program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #d8e1d4; border-radius: 12px; padding: 12px; }
+.card img { display: block; }
+.card h3 { margin: 10px 0 6px; }
+.card p:not(.card-tag) { font-size: 15px; }
+.card-tag { margin-bottom: 8px; color: #37552c; }
+.visit { background: #e3eadd; padding: 32px 0 40px; }
+.visit h2 { margin-bottom: 14px; }
+.visit-panel { background: #fff; padding: 15px 20px; border: 1px solid #d8e1d4; }
+.visit-panel dl > div { display: flex; gap: 6px 16px; flex-wrap: wrap; padding: 6px 0; }
+.visit-panel dt { font-weight: 700; width: 85px; }
+.site-footer { padding: 15px 20px; background: #13352b; color: #fff; font-size: 14px; text-align: center; }
+
+@media (max-width: 700px) {
+  .program-grid { grid-template-columns: 1fr; }
+  .hero { padding: 32px 0; }
+}
+
+
+/* 依序完成以下作答區。各題條件請對照 instructions.html。 */
+
+/* 題目 2｜英文站名（10 分）
+   讓頁首的英文站名顯示為大寫，字重設為 700。
+*/
+.wordmark {
+   text-transform: uppercase;
+   font-weight: 700;
+}
+
+/* 題目 3｜主標題選擇器（10 分）
+   替換第一個 xxx，讓已給定的 48px 只套用到 .hero 裡的 h1。
+*/
+.hero h1 {
+  font-size: 48px;
+}
+
+/* 題目 4｜活動簡介選擇器（10 分）
+   替換第二個 xxx，讓已給定的三項樣式只套用到 .hero 裡 class 為 lead 的簡介。
+*/
+.hero .lead {
+  max-width: 36em;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* 題目 5｜按鈕滑入狀態（10 分）
+   滑鼠移到「查看活動內容」時，背景改為 #163a2e，文字改為 #ffffff。
+*/
+.cta:hover {
+   background-color: #163a2e;
+   color: #ffffff;
+}
+
+/* 題目 6｜卡片類別標籤（10 分）
+   三張卡片上方的 Talk、Workshop、Screening 一律顯示為大寫，水平置中。
+*/
+.program-grid .card-tag {
+   text-transform: uppercase;
+   text-align: center;
+}
+
+/* 題目 7｜卡片標題（10 分）
+   三張卡片的 h3 標題設為 21px，加入底線。
+*/
+.program-grid h3 {
+   font-size: 21px;
+   text-decoration: underline;
+}
+
+/* 題目 8｜卡片圖片（10 分）
+   三張圖片的最大寬度為卡片內容區的 100%，高度隨原始比例調整，圓角 18px。
+*/
+.program-grid img {
+   max-width: 100%;
+   height: auto;
+   border-radius: 18px;
+}
+
+/* 題目 9｜入場標題選擇器（10 分）
+   替換第三個 xxx，使用 ID 選擇器，讓已給定的 30px、置中只套用到「展演廳入場資訊」標題。
+*/
+#visit-title {
+  font-size: 30px;
+  text-align: center;
+}
+
+/* 題目 10｜入場資訊框（10 分）
+   讓白色資訊框寬度為可用空間的 100%，最大寬度 760px，水平置中，圓角 16px。
+*/
+.visit-panel {
+   width: 100%;
+   max-width: 760px;
+   margin: 0 auto;
+   border-radius: 16px;
+}

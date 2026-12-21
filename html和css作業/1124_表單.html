@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>新人報到表單</h1>
+
+    <form>
+      <fieldset name="個人資料">
+        <legend>個人資料</legend>
+
+        <label for="name">姓名：</label>
+        <input type="text" id="name" name="name" required><br>
+        <br>
+        <label for="birthday">生日：</label>
+        <input type="date" id="birthday" name="birthday" required><br>
+        <br>
+        <label for="phone">行動電話號碼：</label>
+        <input type="tel" pattern="[0-9]{4}-[0-9]{3}-[0-9]{3}" required>
+        <small>(填寫格式：1234-567-890)</small><br>
+        <br>
+        <label for="email">Email：</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required><br>
+      </fieldset>
+      <br>
+      <fieldset name="教育程度">
+        <legend>教育程度</legend>
+        <label for="最高學歷">最高學歷：</label>
+        <select name="最高學歷" required>
+            <option value="" disabled selected>請選擇</option>
+            <option value="博士">博士</option>
+            <option value="碩士">碩士</option>
+            <option value="大學">大學</option>
+            <option value="高中">高中</option>
+        </select><br>
+        <br>
+        <label for="學校名稱">學校名稱：</label>
+        <input type="text" id="學校名稱" name="學校名稱" required><br>
+        <br>
+        <label for="畢業狀況">畢業狀況：</label>
+        <input type="radio" id="畢業狀況1" name="畢業狀況" value="已畢業" required/>
+        <label for="畢業狀況1">已畢業</label>
+        <input type="radio" id="畢業狀況2" name="畢業狀況" value="肄業" required/>
+        <label for="畢業狀況2">肄業</label>
+      </fieldset>
+      <fieldset name="職位資訊">
+        <legend>職位資訊</legend>
+        <label for="部門">部門：</label>
+        <select name="部門" required>
+            <option value="" disabled selected>請選擇</option>
+            <option value="人力資源部">人力資源部</option>
+            <option value="資訊技術部">資訊技術部</option>
+            <option value="財務部">財務部</option>
+        </select><br>
+        <br>
+        <label for="性別">性別：</label>
+        <input type="radio" id="性別1" name="性別" value="男" required/>
+        <label for="性別1">男</label>
+        <input type="radio" id="性別2" name="性別" value="女" required/>
+        <label for="性別2">女</label>
+      </fieldset>
+      <br>
+      <input type="submit" value="提交">
+    </form>
+  </body>
+</html>
